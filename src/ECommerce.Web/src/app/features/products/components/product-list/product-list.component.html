@@ -1,0 +1,60 @@
+<div class="product-list">
+  <div class="product-list__header">
+    <h1>Products</h1>
+    <div class="product-list__actions">
+      <label>
+        Category
+        <select
+          class="form-control form-control--inline"
+          [ngModel]="selectedCategoryId"
+          (ngModelChange)="selectedCategoryId = $event; onCategoryChange()"
+        >
+          <option [ngValue]="null" disabled>Select category</option>
+          <option *ngFor="let c of categories" [ngValue]="c.id">{{ c.name }}</option>
+        </select>
+      </label>
+      <button
+        type="button"
+        class="btn btn-primary"
+        [disabled]="!selectedCategoryId"
+        (click)="goToCreate()"
+      >
+        Add Product
+      </button>
+    </div>
+  </div>
+
+  <p *ngIf="error" class="error">{{ error }}</p>
+  <p *ngIf="!selectedCategoryId && categories.length > 0" class="hint">Select a category to view products.</p>
+  <p *ngIf="loading">Loading...</p>
+
+  <table *ngIf="!loading && selectedCategoryId && products.length > 0" class="product-table">
+    <thead>
+      <tr>
+        <th>Id</th>
+        <th>Name</th>
+        <th>Description</th>
+        <th>Price</th>
+        <th>Stock</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let product of products">
+        <td>{{ product.id }}</td>
+        <td>{{ product.name }}</td>
+        <td>{{ product.description || '—' }}</td>
+        <td>{{ product.price | number:'1.2-2' }}</td>
+        <td>{{ product.stock }}</td>
+        <td>
+          <button type="button" class="btn btn-sm" (click)="goToEdit(product.id)">Edit</button>
+          <button type="button" class="btn btn-sm btn-danger" (click)="deleteProduct(product)">Delete</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p *ngIf="!loading && selectedCategoryId && !error && products.length === 0" class="empty">
+    No products in this category. Add one to get started.
+  </p>
+</div>

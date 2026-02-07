@@ -1,0 +1,26 @@
+<div class="category-form">
+  <h1>{{ isEdit ? 'Edit Category' : 'New Category' }}</h1>
+
+  <p *ngIf="error" class="error">{{ error }}</p>
+  <p *ngIf="loading && !isEdit">Saving...</p>
+
+  <form [formGroup]="form" (ngSubmit)="onSubmit()">
+    <div class="form-group">
+      <label for="name">Name</label>
+      <input id="name" type="text" formControlName="name" class="form-control" />
+      <span *ngIf="form.get('name')?.invalid && form.get('name')?.touched" class="field-error">
+        Name is required.
+      </span>
+    </div>
+    <div class="form-group">
+      <label for="description">Description</label>
+      <textarea id="description" formControlName="description" class="form-control" rows="3"></textarea>
+    </div>
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary" [disabled]="form.invalid || loading">
+        {{ isEdit ? 'Update' : 'Create' }}
+      </button>
+      <button type="button" class="btn" (click)="cancel()">Cancel</button>
+    </div>
+  </form>
+</div>

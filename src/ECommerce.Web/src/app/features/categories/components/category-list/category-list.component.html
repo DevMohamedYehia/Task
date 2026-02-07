@@ -1,0 +1,33 @@
+<div class="category-list">
+  <div class="category-list__header">
+    <h1>Categories</h1>
+    <button type="button" class="btn btn-primary" (click)="goToCreate()">Add Category</button>
+  </div>
+
+  <p *ngIf="error" class="error">{{ error }}</p>
+  <p *ngIf="loading">Loading...</p>
+
+  <table *ngIf="!loading && categories.length > 0" class="category-table">
+    <thead>
+      <tr>
+        <th>Id</th>
+        <th>Name</th>
+        <th>Description</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let category of categories">
+        <td>{{ category.id }}</td>
+        <td>{{ category.name }}</td>
+        <td>{{ category.description || '—' }}</td>
+        <td>
+          <button type="button" class="btn btn-sm" (click)="goToEdit(category.id)">Edit</button>
+          <button type="button" class="btn btn-sm btn-danger" (click)="deleteCategory(category)">Delete</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p *ngIf="!loading && !error && categories.length === 0" class="empty">No categories yet. Add one to get started.</p>
+</div>

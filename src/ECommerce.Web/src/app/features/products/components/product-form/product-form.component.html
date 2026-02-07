@@ -1,0 +1,52 @@
+<div class="product-form">
+  <h1>{{ isEdit ? 'Edit Product' : 'New Product' }}</h1>
+
+  <p *ngIf="error" class="error">{{ error }}</p>
+  <p *ngIf="loading && !isEdit">Saving...</p>
+
+  <form [formGroup]="form" (ngSubmit)="onSubmit()">
+    <div class="form-group">
+      <label for="name">Name</label>
+      <input id="name" type="text" formControlName="name" class="form-control" />
+      <span *ngIf="form.get('name')?.invalid && form.get('name')?.touched" class="field-error">
+        Name is required.
+      </span>
+    </div>
+    <div class="form-group">
+      <label for="description">Description</label>
+      <textarea id="description" formControlName="description" class="form-control" rows="3"></textarea>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label for="price">Price</label>
+        <input id="price" type="number" formControlName="price" class="form-control" min="0" step="0.01" />
+        <span *ngIf="form.get('price')?.invalid && form.get('price')?.touched" class="field-error">
+          Price must be 0 or greater.
+        </span>
+      </div>
+      <div class="form-group">
+        <label for="stock">Stock</label>
+        <input id="stock" type="number" formControlName="stock" class="form-control" min="0" />
+        <span *ngIf="form.get('stock')?.invalid && form.get('stock')?.touched" class="field-error">
+          Stock must be 0 or greater.
+        </span>
+      </div>
+    </div>
+    <div class="form-group">
+      <label for="categoryId">Category</label>
+      <select id="categoryId" formControlName="categoryId" class="form-control">
+        <option [ngValue]="null" disabled>Select category</option>
+        <option *ngFor="let c of categories" [ngValue]="c.id">{{ c.name }}</option>
+      </select>
+      <span *ngIf="form.get('categoryId')?.invalid && form.get('categoryId')?.touched" class="field-error">
+        Category is required.
+      </span>
+    </div>
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary" [disabled]="form.invalid || loading">
+        {{ isEdit ? 'Update' : 'Create' }}
+      </button>
+      <button type="button" class="btn" (click)="cancel()">Cancel</button>
+    </div>
+  </form>
+</div>
